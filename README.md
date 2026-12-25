@@ -22,5 +22,5 @@ npm run build   # 生成と、日英の対応・サイト内リンクの検査
 ## 書くときの注意
 
 - 公開済みの版でできることだけを書き、未公開の機能はそう明記します。
-- 画面は合成データで撮り、架空のデータであることをページに書きます。Android は `RomLogger_AndroidApp` の `MeterPictureTest` と `SettingsPictureTest`、Web Console は合成データを入れたローカルの Server、Windows は模擬 ECU で撮れます。ECU ID も架空の値に変えます。
+- 画面は合成データで撮り、架空のデータであることをページに書きます。Android は `RomLogger-Android` の `MeterPictureTest` と `SettingsPictureTest`、Web Console は合成データを入れたローカルの Server、Windows は模擬 ECU で撮れます。ECU ID も架空の値に変えます。
 - 実車の識別情報、位置履歴、本番 Server のホスト名、認証情報は載せません。
