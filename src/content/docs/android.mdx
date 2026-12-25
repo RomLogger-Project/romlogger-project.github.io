@@ -1,0 +1,36 @@
+---
+title: Android
+description: 車載端末だけで計測できるRomLoggerのAndroidアプリ。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+車載のAndroid端末にOpenPort 2.0をつなぎ、端末だけで計測と記録をするアプリです。
+
+<Aside type="caution">
+公開中の試験版（v0.1.0-rc.1）には、実車でECUの値を読み取れない不具合があります。修正した版はまだ公開していません。
+</Aside>
+
+## 主な機能
+
+- メーター表示と、計測プリセットの切り替え
+- 端末のGNSSとIMUの記録（位置の送信は初期設定でオフ）
+- 端末内への記録と、通信できるときの自動送信
+- USB接続での自動開始（初期設定でオフ）
+- 接続診断と、直近の記録結果の表示
+
+## 必要なもの
+
+- Android 8.0以降の端末
+- OpenPort 2.0
+- 車両に合うRomRaiderのLogger定義XML（アプリには含まれません）
+- Serverへ送る場合は、Server URLと8桁のペアリングコード
+
+## 入手
+
+- [GitHub Releases](https://github.com/zawa356/RomLogger_AndroidApp/releases)
+- [インストールと更新の手順](https://github.com/zawa356/RomLogger_AndroidApp/blob/main/docs/release/README.md)
+- [ソースコード](https://github.com/zawa356/RomLogger_AndroidApp)（MITライセンス）
+- [不具合の報告](https://github.com/zawa356/RomLogger_AndroidApp/issues)
+
+更新は上書きで行ってください。アンインストールすると、未送信の記録が消えます。

@@ -1,0 +1,29 @@
+---
+title: Server
+description: 記録を集め、ブラウザとAIに渡すRomLogger Server。
+---
+
+AndroidとWindowsのアプリから計測値を受け取り、PostgreSQLに保存するサーバーです。共用のサービスはなく、各自で構築して使います。
+
+## Web Consoleでできること
+
+- ログカレンダーから記録を探す
+- 複数の項目をグラフで比べ、最小・最大・平均を見る
+- 走行の軌跡を地図で見て、速度グラフと照らし合わせる
+- 期間と項目を選んでCSVに出力する
+- 車両と端末を登録する
+
+利用にはログインが必要です。
+
+## 必要なもの
+
+- Docker Composeが動くサーバー
+- 端末やブラウザから接続するHTTPSの入口
+- AIとつなぐ場合は、Microsoft Entra IDのテナント
+
+## 資料
+
+- [構築と運用の手順](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/production_readiness.md)
+- [Web Consoleの説明](https://github.com/zawa356/RomRaiderServer/blob/main/webconsole/README.md)
+- [ソースコード](https://github.com/zawa356/RomRaiderServer)（MITライセンス）
+- [不具合の報告](https://github.com/zawa356/RomRaiderServer/issues)

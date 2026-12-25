@@ -1,0 +1,43 @@
+---
+title: RomLogger
+description: A vehicle logger that reads Subaru ECUs, records the data, and lets you analyze it in a browser or with AI.
+template: splash
+hero:
+  title: RomLogger
+  tagline: Read a Subaru ECU, record in the car, and send the data to your own server. Analyze it in a browser or with AI.
+  image:
+    file: ../../../../public/favicon.svg
+    alt: ""
+  actions:
+    - text: See the Android app
+      link: /en/android/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/RomLogger-Project
+      variant: minimal
+      icon: external
+---
+
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<Aside>RomLogger is in testing. There is no stable release yet.</Aside>
+
+## What it does
+
+<CardGrid>
+  <Card title="Reads the ECU">Connects over SSM (K-Line) with an OpenPort 2.0 and measures engine speed, coolant temperature, boost and more. It never writes.</Card>
+  <Card title="Keeps recording">Values are saved in the car first. Recording continues when the connection drops, and unsent data is sent once it returns.</Card>
+  <Card title="Works in a browser">The Web Console offers graphs, trip history, maps and CSV export.</Card>
+  <Card title="Works with AI">Search your records from ChatGPT or Claude, and ask for different items to be measured.</Card>
+</CardGrid>
+
+## Apps
+
+<CardGrid>
+  <LinkCard title="Android" href="/en/android/" description="A logger that runs entirely on an in-car device." />
+  <LinkCard title="Windows" href="/en/windows/" description="Sends RomRaider Logger measurements to the server." />
+  <LinkCard title="Server" href="/en/server/" description="Collects records for the browser and AI." />
+  <LinkCard title="Safety and privacy" href="/en/safety/" description="Effects on the car, and how location is handled." />
+</CardGrid>
+
+RomLogger is an individual's project. It is not an official product of SUBARU, RomRaider or Tactrix.

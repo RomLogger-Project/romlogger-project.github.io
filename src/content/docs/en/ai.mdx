@@ -1,0 +1,25 @@
+---
+title: Using AI
+description: Search RomLogger records and request measurements from ChatGPT or Claude.
+---
+
+Connect ChatGPT or Claude to the server's authenticated MCP endpoint as a connector.
+
+## What you can ask
+
+| Example | What happens |
+| --- | --- |
+| "How hot did the coolant get on my last drive?" | Searches records and calculates statistics |
+| "Measure knock correction and boost." | Changes the measured items |
+| "Switch the gauge display." | Changes what the in-car device shows |
+| "Start recording." | Starts recording (not supported by the published Android rc.1) |
+
+Values come with units and capture times. Missing values are reported as missing and never filled in.
+
+## Permission on the device
+
+Requests to change measurements, change the display or start recording reach the device only while its settings allow them. This is off by default. Even when allowed, nothing can write to the ECU.
+
+## Connecting
+
+See the [setup guide for Entra ID, ChatGPT and Claude (Japanese)](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/product_mcp_entra_chatgpt_setup.md).

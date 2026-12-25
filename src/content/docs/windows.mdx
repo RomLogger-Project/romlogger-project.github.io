@@ -1,0 +1,34 @@
+---
+title: Windows
+description: RomRaider Loggerの計測をRomLogger Serverへ送るWindowsアプリ。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+RomRaider Loggerの計測を記録し、Serverへ送るアプリです。RomRaider本体は変更しません。
+
+<Aside type="caution">
+合成データで確認した段階で、実車ではまだ確認していません。正式な配布もまだ始めていません。
+</Aside>
+
+## 主な機能
+
+- RomRaider Loggerで選んだ項目の記録
+- 通信が切れている間の記録と、復帰後の自動送信
+- 未送信件数と記録状態の表示
+- 承認した計画に合わせた計測項目の切り替え（初期設定でオフ）
+
+## 必要なもの
+
+- Windows 10または11
+- Java同梱版のRomRaiderと、そのLogger定義
+- OpenPort 2.0とドライバー
+- Server URLと8桁のペアリングコード
+
+管理者権限は不要です。
+
+## 資料
+
+- [導入と操作の手順](https://github.com/RomLogger-Project/RomRaider_agent/blob/main/docs/ops/w1_windows_setup.md)
+- [ソースコード](https://github.com/RomLogger-Project/RomRaider_agent)（ライセンスは検討中）
+- [不具合の報告](https://github.com/RomLogger-Project/RomRaider_agent/issues)

@@ -1,0 +1,36 @@
+---
+title: Android
+description: The RomLogger Android app, which measures using only an in-car device.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Connect an OpenPort 2.0 to an in-car Android device, and the app measures and records without a PC.
+
+<Aside type="caution">
+The published test version (v0.1.0-rc.1) has a bug that stops it reading ECU values on a real car. The fixed version is not published yet.
+</Aside>
+
+## Main features
+
+- Gauges and switchable measurement presets
+- Recording of the device's GNSS and IMU (sending location is off by default)
+- Recording on the device, with automatic sending when a connection is available
+- Automatic start when USB is connected (off by default)
+- Connection diagnostics and a summary of the latest recording
+
+## Requirements
+
+- A device with Android 8.0 or later
+- An OpenPort 2.0
+- A RomRaider logger definition XML that matches your car (not included in the app)
+- To send data to a server: the server URL and an 8-digit pairing code
+
+## Get it
+
+- [GitHub Releases](https://github.com/zawa356/RomLogger_AndroidApp/releases)
+- [Install and update guide (Japanese)](https://github.com/zawa356/RomLogger_AndroidApp/blob/main/docs/release/README.md)
+- [Source code](https://github.com/zawa356/RomLogger_AndroidApp) (MIT license)
+- [Report a problem](https://github.com/zawa356/RomLogger_AndroidApp/issues)
+
+Always update by installing over the existing app. Uninstalling deletes records that have not been sent.

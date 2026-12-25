@@ -1,0 +1,43 @@
+---
+title: RomLogger
+description: スバル車のECUを読み取り、記録し、ブラウザやAIから解析する車両ロガー。
+template: splash
+hero:
+  title: RomLogger
+  tagline: スバル車のECUを読み取り、車内で記録して自分のServerへ送ります。記録はブラウザやAIから解析できます。
+  image:
+    file: ../../../public/favicon.svg
+    alt: ""
+  actions:
+    - text: Android版を見る
+      link: /android/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/RomLogger-Project
+      variant: minimal
+      icon: external
+---
+
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<Aside>現在は試験段階です。正式版はまだ公開していません。</Aside>
+
+## できること
+
+<CardGrid>
+  <Card title="ECUの読み取り">OpenPort 2.0でSSM（K-Line）に接続し、回転数、水温、ブースト圧などを計測します。書き込みはしません。</Card>
+  <Card title="通信が切れても記録">計測値は先に車内の端末へ保存し、Serverにつながると未送信分を送ります。</Card>
+  <Card title="ブラウザで確認">Web Consoleで、グラフ、走行履歴、地図、CSV出力を使えます。</Card>
+  <Card title="AIから解析">ChatGPTやClaudeから記録を検索し、計測項目の変更も依頼できます。</Card>
+</CardGrid>
+
+## アプリ
+
+<CardGrid>
+  <LinkCard title="Android" href="/android/" description="車載端末だけで計測できるロガー。" />
+  <LinkCard title="Windows" href="/windows/" description="RomRaider Loggerの計測をServerへ送るアプリ。" />
+  <LinkCard title="Server" href="/server/" description="記録を集め、ブラウザとAIに渡すサーバー。" />
+  <LinkCard title="安全とプライバシー" href="/safety/" description="車両への影響と、位置情報の扱い。" />
+</CardGrid>
+
+RomLoggerは個人が開発しているプロジェクトです。SUBARU、RomRaider、Tactrixの公式製品ではありません。

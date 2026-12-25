@@ -1,0 +1,25 @@
+---
+title: AI連携
+description: ChatGPTやClaudeからRomLoggerの記録を調べ、計測を依頼する方法。
+---
+
+Serverの認証付きMCPに、ChatGPTやClaudeをコネクタとしてつなぎます。
+
+## 頼めること
+
+| 頼み方の例 | 動作 |
+| --- | --- |
+| 「最後の走行で、水温はどこまで上がった？」 | 記録の検索と統計 |
+| 「ノック補正とブースト圧を計測して」 | 計測項目の変更 |
+| 「メーターの表示を切り替えて」 | 車載端末の表示の変更 |
+| 「記録を始めて」 | 記録の開始（公開中のAndroid版 rc.1 は未対応） |
+
+値には単位と取得時刻が付きます。取れなかった値は補わず、欠測として返します。
+
+## 端末側の許可
+
+計測、表示、記録開始の依頼は、端末の設定で許可しているときだけ届きます。初期設定ではオフです。ECUへの書き込みは、許可していてもできません。
+
+## 接続の手順
+
+[Entra ID、ChatGPT、Claudeの設定手順](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/product_mcp_entra_chatgpt_setup.md)をご覧ください。

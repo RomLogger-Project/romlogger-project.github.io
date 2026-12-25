@@ -1,0 +1,29 @@
+---
+title: Server
+description: RomLogger Server collects records for the browser and AI.
+---
+
+The server receives measurements from the Android and Windows apps and stores them in PostgreSQL. There is no shared service. You run your own.
+
+## In the Web Console
+
+- Find records in a log calendar
+- Compare several items on graphs, with minimum, maximum and average
+- View a trip on a map alongside its speed graph
+- Export selected items and periods to CSV
+- Register vehicles and devices
+
+You need to sign in to use it.
+
+## Requirements
+
+- A server that runs Docker Compose
+- An HTTPS entry point for devices and browsers
+- To connect AI: a Microsoft Entra ID tenant
+
+## Resources
+
+- [Deployment and operations guide (Japanese)](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/production_readiness.md)
+- [About the Web Console (Japanese)](https://github.com/zawa356/RomRaiderServer/blob/main/webconsole/README.md)
+- [Source code](https://github.com/zawa356/RomRaiderServer) (MIT license)
+- [Report a problem](https://github.com/zawa356/RomRaiderServer/issues)

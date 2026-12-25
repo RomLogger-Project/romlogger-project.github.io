@@ -1,0 +1,34 @@
+---
+title: Windows
+description: A Windows app that sends RomRaider Logger measurements to a RomLogger server.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This app records what RomRaider Logger measures and sends it to the server. It does not modify RomRaider.
+
+<Aside type="caution">
+It has been checked with synthetic data only, not on a real car. Regular distribution has not started.
+</Aside>
+
+## Main features
+
+- Records the items selected in RomRaider Logger
+- Keeps recording while offline and sends the data afterwards
+- Shows the recording state and the number of unsent records
+- Switches measured items to match an approved plan (off by default)
+
+## Requirements
+
+- Windows 10 or 11
+- RomRaider with bundled Java, and its logger definition
+- An OpenPort 2.0 and its driver
+- The server URL and an 8-digit pairing code
+
+Administrator rights are not needed.
+
+## Resources
+
+- [Setup and usage guide (Japanese)](https://github.com/RomLogger-Project/RomRaider_agent/blob/main/docs/ops/w1_windows_setup.md)
+- [Source code](https://github.com/RomLogger-Project/RomRaider_agent) (license to be decided)
+- [Report a problem](https://github.com/RomLogger-Project/RomRaider_agent/issues)
