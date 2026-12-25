@@ -3,20 +3,37 @@ title: Windows
 description: RomRaider Loggerの計測をRomLogger Serverへ送るWindowsアプリ。
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 
-RomRaider Loggerの計測を記録し、Serverへ送るアプリです。RomRaider本体は変更しません。
+RomRaider Loggerで計測した値をPCに記録し、RomLogger Serverへ自動で送るアプリです。使い慣れたRomRaiderの画面で計測しながら、記録をServerに集められます。RomRaider本体は変更しません。
 
 <Aside type="caution">
 合成データで確認した段階で、実車ではまだ確認していません。正式な配布もまだ始めていません。
 </Aside>
 
-## 主な機能
+![RomLoggerの画面。Server接続は正常、記録中、未送信11件と表示されている](../../assets/screenshots/windows/recording.webp)
 
-- RomRaider Loggerで選んだ項目の記録
-- 通信が切れている間の記録と、復帰後の自動送信
-- 未送信件数と記録状態の表示
-- 承認した計画に合わせた計測項目の切り替え（初期設定でオフ）
+このページの画面は、架空の車両と合成データを使ってLinux上で撮影しました。Windowsでは見た目が異なります。毎秒の記録回数は模擬ECUの設定によるもので、性能値ではありません。
+
+## できること
+
+- **自動記録**：RomRaiderで選んだ項目を、名称、単位、時刻とともにPCへ保存します。
+- **自動送信**：記録しながらServerへ送ります。
+- **状態の表示**：登録した車両、Server接続、毎秒の記録回数、最終同期、未送信件数、直近のエラーを1画面で確認できます。
+- **車両の取り違え防止**：登録時と違うECUを検出すると記録を止め、理由を表示します。
+- **計測項目の遠隔変更**：Serverが受け付けた計画に合わせて、RomRaiderの計測項目を切り替えます。初期設定ではオフです。
+
+計測の操作はRomRaider Loggerで行います。次の画面はRomRaider側のもので、選んだ項目がそのまま記録の対象になります。
+
+![RomRaider Loggerの画面。回転数、車速、水温、スロットル、吸気管圧力を計測している](../../assets/screenshots/windows/romraider-logger.webp)
+
+## 通信が切れたとき
+
+Serverにつながらなくても、記録は続きます。未送信の件数が増え、通信が戻ると続きから送ります。
+
+![Serverに未接続でも記録中のまま、未送信が267件になっている画面](../../assets/screenshots/windows/offline.webp)
+
+この撮影では、Serverへの接続を約25秒切ってから戻しました。記録した1,157件がすべて送られ、未送信は0件になりました。アプリを閉じている間も、RomRaiderが動いていれば記録は続きます。
 
 ## 必要なもの
 
@@ -25,10 +42,41 @@ RomRaider Loggerの計測を記録し、Serverへ送るアプリです。RomRaid
 - OpenPort 2.0とドライバー
 - Server URLと8桁のペアリングコード
 
-管理者権限は不要です。
+RomRaider、Java、ドライバー、定義ファイルは同梱していません。管理者権限は不要です。
+
+## 使い方
+
+配布を始めた後の手順です。
+
+### 初回
+
+<Steps>
+
+1. ZIPをすべて展開し、`RomLogger.cmd`を開きます。
+
+2. Server URLと、[Web Console](/server/)で発行した8桁のペアリングコードを入れて「登録」を押します。コードは1回だけ使え、標準では5分で無効になります。
+
+3. 表示された車両名が正しいことを確かめます。
+
+</Steps>
+
+### 毎回
+
+<Steps>
+
+1. RomLoggerの「RomRaiderを起動」を押します。いつものショートカットから起動した場合は記録されません。
+
+2. RomRaiderで項目を選んで接続します。「記録中」と表示されれば記録が始まっています。
+
+3. 終わったらRomRaiderを閉じ、未送信が0件になってからRomLoggerを閉じます。残っていても、次に開いたときに続きから送ります。
+
+</Steps>
+
+項目は、取得速度が毎秒2回以上になる範囲で選ぶのが目安です。運転中は操作しないでください。
 
 ## 資料
 
-- [導入と操作の手順](https://github.com/RomLogger-Project/RomRaider_agent/blob/main/docs/ops/w1_windows_setup.md)
-- [ソースコード](https://github.com/RomLogger-Project/RomRaider_agent)（ライセンスは検討中）
+- [記録と送信の設計](/design/data/)
 - [不具合の報告](https://github.com/RomLogger-Project/RomRaider_agent/issues)
+
+ライセンスは検討中です。

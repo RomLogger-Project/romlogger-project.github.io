@@ -1,29 +1,101 @@
 ---
 title: Server
-description: RomLogger Server collects records for the browser and AI.
+description: RomLogger Server collects recordings and serves browsers and AI apps.
 ---
 
-The server receives measurements from the Android and Windows apps and stores them in PostgreSQL. There is no shared service. You run your own.
+import { Image } from 'astro:assets';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import mobile from '../../../assets/screenshots/server/en/trips-mobile.webp';
 
-## In the Web Console
+The server receives measurements from the Android and Windows apps and stores them in PostgreSQL. You can review them in the included Web Console or [explore them with an AI](/en/ai/). There is no shared service. You run it on your own PC or server.
 
-- Find records in a log calendar
-- Compare several items on graphs, with minimum, maximum and average
-- View a trip on a map alongside its speed graph
-- Export selected items and periods to CSV
-- Register vehicles and devices
+![Dashboard of the Web Console with recent recordings, last received data and the state of the vehicle and its device](../../../assets/screenshots/server/en/dashboard.webp)
 
-You need to sign in to use it.
+The vehicles, values and routes in the screenshots are made up.
 
-## Requirements
+## Find a recording
 
-- A server that runs Docker Compose
-- An HTTPS entry point for devices and browsers
-- To connect AI: a Microsoft Entra ID tenant
+The log calendar shows which days have recordings and which have missing data. Select a day to list its recordings, then open the analysis, the trip or a CSV export.
+
+![Log calendar with marked days and the recordings of the selected day](../../../assets/screenshots/server/en/calendar.webp)
+
+## Analyse with charts
+
+Show up to eight values, overlaid or stacked. Buttons select common sets such as engine, knock and fuelling, or driving. Long recordings are thinned out for the chart, but statistics always use the original values.
+
+![Time series of engine speed, manifold pressure, throttle, coolant temperature and intake air temperature, with statistics](../../../assets/screenshots/server/en/analysis.webp)
+
+### Compare recordings
+
+Compare the median, mean, standard deviation and more for up to four recordings or days. This helps when you drive the same road on another day, or compare before and after maintenance. Values with different units are never mixed and appear in separate rows.
+
+![Comparison of statistics for two days](../../../assets/screenshots/server/en/compare.webp)
+
+### See how values relate
+
+A histogram shows how a value is distributed, and a scatter plot shows how two values relate. This example uses engine speed and throttle opening.
+
+![Histogram of engine speed and scatter plot of engine speed against throttle opening](../../../assets/screenshots/server/en/distribution.webp)
+
+### Check the quality of the data
+
+See the measuring interval, breaks, delays in receiving and missing values in one place. Use it to check for gaps before you read anything into a chart.
+
+![Data quality page with tables of intervals, breaks and delays](../../../assets/screenshots/server/en/quality.webp)
+
+## Look back at a drive
+
+The GPS track and speed appear together. Point at the speed chart to see the position at that time. The background map is off by default, because turning it on tells the map provider which area you are viewing.
+
+![Trip page with a track, a speed chart, estimated distance and top speed](../../../assets/screenshots/server/en/trips.webp)
+
+The Web Console is available in English and Japanese, with light and dark themes, and also works in a phone browser.
+
+<Image src={mobile} alt="Trip page in a phone browser" width={320} />
+
+## Export to CSV
+
+Save every recording as a ZIP file, or choose a recording or period and save it as CSV. ECU recordings can also be exported in a format compatible with RomRaider Logger. Latitude and longitude are included only if you select them.
+
+![Export page for choosing the target, format and contents](../../../assets/screenshots/server/en/export.webp)
+
+## Manage vehicles and devices
+
+For each vehicle, you can create pairing codes, register a Logger definition XML and disable devices. The Android app fetches the registered definition automatically. You also allow remote changes for each device here.
+
+You can change what a device measures from the Web Console, too.
+
+![Page for choosing the items a device should measure](../../../assets/screenshots/server/en/plan-new.webp)
+
+## Run it
+
+You need Docker with Compose v2. There are no prebuilt images, so you build from source.
+
+<Steps>
+
+1. Get the source and start it. No configuration file is needed. Passwords and keys are created on the first start.
+
+   ```bash
+   git clone https://github.com/zawa356/RomRaiderServer.git
+   cd RomRaiderServer
+   docker compose up -d --build
+   docker compose logs web
+   ```
+
+2. Open `http://localhost:8080` and create the first user with the confirmation code shown in the log.
+
+3. Register a vehicle under Vehicles & devices.
+
+4. To connect a phone or an AI, set up an HTTPS entry point such as Caddy or Cloudflare Tunnel, and save the public URL under Server settings. One port and one domain are enough.
+
+</Steps>
+
+<Aside>
+Automated tests cover this single-machine setup from the first start to a simulated AI connection. It has not been tried with a real phone, a real HTTPS entry point or single sign-on.
+</Aside>
 
 ## Resources
 
-- [Deployment and operations guide (Japanese)](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/production_readiness.md)
-- [About the Web Console (Japanese)](https://github.com/zawa356/RomRaiderServer/blob/main/webconsole/README.md)
-- [Source code](https://github.com/zawa356/RomRaiderServer) (MIT license)
+- [Running on one machine, updates and backups (Japanese)](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/standalone.md)
+- [Source code](https://github.com/zawa356/RomRaiderServer) (MIT License)
 - [Report a problem](https://github.com/zawa356/RomRaiderServer/issues)

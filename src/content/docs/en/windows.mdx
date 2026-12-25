@@ -1,34 +1,82 @@
 ---
 title: Windows
-description: A Windows app that sends RomRaider Logger measurements to a RomLogger server.
+description: The RomLogger Windows app sends RomRaider Logger measurements to your server.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 
-This app records what RomRaider Logger measures and sends it to the server. It does not modify RomRaider.
+This app records what you measure in RomRaider Logger on your PC and sends it to RomLogger Server automatically. You keep using the RomRaider screens you know, and the recordings are collected on the server. RomRaider itself is not modified.
 
 <Aside type="caution">
-It has been checked with synthetic data only, not on a real car. Regular distribution has not started.
+The app has been checked with made-up data only, not on a real car. It has not been released yet.
 </Aside>
 
-## Main features
+![RomLogger window showing a working server connection, an active recording and 11 records waiting to be sent](../../../assets/screenshots/windows/recording.webp)
 
-- Records the items selected in RomRaider Logger
-- Keeps recording while offline and sends the data afterwards
-- Shows the recording state and the number of unsent records
-- Switches measured items to match an approved plan (off by default)
+The screenshots on this page were taken on Linux with a made-up vehicle and test data. The app looks different on Windows, and its interface is in Japanese. The recording rate comes from the simulated ECU and is not a performance figure.
 
-## Requirements
+## What it does
+
+- **Records automatically**: saves the items you select in RomRaider on the PC, with names, units and times.
+- **Sends automatically**: sends data to the server while recording.
+- **Shows its state**: one window has the registered vehicle, server connection, recording rate, last sync, unsent records and latest error.
+- **Prevents vehicle mix-ups**: stops recording and shows the reason if it finds a different ECU from the registered one.
+- **Accepts remote changes**: switches the items in RomRaider to match a plan accepted by the server. This is off by default.
+
+You operate the measurement in RomRaider Logger. The next screen is RomRaider's, and the items selected there are what gets recorded.
+
+![RomRaider Logger measuring engine speed, vehicle speed, coolant temperature, throttle and manifold pressure](../../../assets/screenshots/windows/romraider-logger.webp)
+
+## When the connection drops
+
+Recording continues when the server cannot be reached. The number of unsent records grows, and sending resumes when the connection returns.
+
+![RomLogger window without a server connection, still recording, with 267 records waiting to be sent](../../../assets/screenshots/windows/offline.webp)
+
+For these screenshots, the connection to the server was cut for about 25 seconds and then restored. All 1,157 records were sent, leaving none waiting. Recording also continues while the RomLogger window is closed, as long as RomRaider is running.
+
+## What you need
 
 - Windows 10 or 11
-- RomRaider with bundled Java, and its logger definition
-- An OpenPort 2.0 and its driver
-- The server URL and an 8-digit pairing code
+- RomRaider with bundled Java, and its Logger definition
+- OpenPort 2.0 and its driver
+- A server URL and an 8-digit pairing code
 
-Administrator rights are not needed.
+RomRaider, Java, the driver and definition files are not included. Administrator rights are not required.
+
+## How to use it
+
+These steps apply once the app is released.
+
+### First time
+
+<Steps>
+
+1. Extract the whole ZIP file and open `RomLogger.cmd`.
+
+2. Enter the server URL and an 8-digit pairing code from the [Web Console](/en/server/), then select 登録 (Register). The code works once and expires after 5 minutes by default.
+
+3. Check that the vehicle name shown is correct.
+
+</Steps>
+
+### Every time
+
+<Steps>
+
+1. Select RomRaiderを起動 (Start RomRaider) in RomLogger. Nothing is recorded if you start RomRaider from its usual shortcut.
+
+2. Select items in RomRaider and connect. Recording has started when the window shows 記録中 (Recording).
+
+3. When you finish, close RomRaider, wait until no records are left to send, then close RomLogger. If any are left, they are sent the next time you open it.
+
+</Steps>
+
+As a guide, select a number of items that still gives at least two readings per second. Do not operate the app while driving.
 
 ## Resources
 
-- [Setup and usage guide (Japanese)](https://github.com/RomLogger-Project/RomRaider_agent/blob/main/docs/ops/w1_windows_setup.md)
-- [Source code](https://github.com/RomLogger-Project/RomRaider_agent) (license to be decided)
+- [How recording and sending are designed](/en/design/data/)
 - [Report a problem](https://github.com/RomLogger-Project/RomRaider_agent/issues)
+
+The license is still being decided.

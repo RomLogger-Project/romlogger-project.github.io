@@ -21,6 +21,11 @@ export default defineConfig({
         { slug: 'windows' },
         { slug: 'server' },
         { slug: 'ai' },
+        {
+          label: '設計',
+          translations: { en: 'Design' },
+          items: [{ slug: 'design' }, { slug: 'design/data' }, { slug: 'design/remote' }],
+        },
         { slug: 'safety' },
       ],
       editLink: {

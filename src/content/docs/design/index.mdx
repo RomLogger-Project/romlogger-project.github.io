@@ -1,0 +1,60 @@
+---
+title: 全体の構成
+description: RomLoggerを構成するアプリとサーバーの役割、そう分けた理由。
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+RomLoggerは、車内で計測するアプリと、記録を集めるServerに分かれています。車内の計測は、通信やServerの状態に左右されません。
+
+![車内のAndroid版かWindows版がECUを読み取り、自分のServerを経由してブラウザとAIに渡る構成図](../../../assets/architecture-ja.png)
+
+図の青い点線はAndroid版の例です。Windows版も、Serverが受け付けた計測項目の変更を受け取れます。
+
+## 目指していること
+
+- 走行中にPCや画面を操作しなくても、必要な項目を記録できること
+- 帰宅してから、記録を見返して次に何を測るかを決められること
+- 記録を自分の手元に置き、AIを使うかどうかを自分で選べること
+
+## 役割の分担
+
+| 部分 | 役割 | 主な技術 |
+| --- | --- | --- |
+| Android版 | ECU、GPS、加速度の計測、表示、端末内の保存 | Kotlin、Jetpack Compose、SQLite |
+| Windows版 | RomRaider Loggerの計測の記録と送信 | Java、SQLite |
+| 受信API | 端末の認証、検査、保存 | Python、FastAPI |
+| MCP | AIから使える機能の提供 | Python、FastMCP |
+| Web Console | 閲覧、解析、管理の画面 | FastAPI、Vue 3、Vuetify、ECharts、Leaflet |
+| 保存 | すべての記録と設定 | PostgreSQL 16 |
+
+## 構成を決めた理由
+
+### 通信は必ず端末から始める
+
+Serverから車へ直接つなぐ経路はありません。計測項目の変更のような依頼も、端末がServerへ取りに行きます。車載端末に外からの接続口を作らずに済み、携帯回線やテザリングでもそのまま使えます。
+
+### RomRaiderを改造しない
+
+Windows版は、起動時にRomRaiderへ小さな記録部を読み込ませます。RomRaider本体のファイルは変えないため、普段のショートカットから起動すれば今までどおり使えます。
+
+記録部とRomLoggerアプリは別のプロセスです。送信側が止まっても、計測は続きます。
+
+### Serverの中でも権限を分ける
+
+受信、AI、画面、管理は別のプログラムで、データベースの権限もそれぞれに絞っています。Web Consoleの画面は読み取り専用で接続し、設定の変更は外に公開しない管理APIだけが行います。
+
+### AIをServerに置かない
+
+ServerにはAIを組み込まず、普段使っているChatGPTやClaudeから接続する形にしました。AIの契約やサービスが変わっても、記録と閲覧はそのまま使えます。
+
+### 1つのポートで動かす
+
+個人のPCやサーバーで動かせるように、入口を1つにまとめました。スマートフォン、ブラウザ、AIの通信は、URLのパスで振り分けます。設定もブラウザで行います。
+
+## 詳しい設計
+
+<CardGrid>
+  <LinkCard title="記録と送信" href="/design/data/" description="通信が切れたとき、送り直したとき、値が欠けたときの扱い。" />
+  <LinkCard title="遠隔変更と権限" href="/design/remote/" description="AIからの依頼が端末に届くまでの確認と、元に戻す仕組み。" />
+</CardGrid>

@@ -3,27 +3,100 @@ title: Server
 description: 記録を集め、ブラウザとAIに渡すRomLogger Server。
 ---
 
-AndroidとWindowsのアプリから計測値を受け取り、PostgreSQLに保存するサーバーです。共用のサービスはなく、各自で構築して使います。
+import { Image } from 'astro:assets';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import mobile from '../../assets/screenshots/server/ja/trips-mobile.webp';
+import setup from '../../assets/screenshots/server/ja/setup.webp';
 
-## Web Consoleでできること
+AndroidとWindowsのアプリから計測値を受け取り、PostgreSQLに保存するサーバーです。集めた記録は、付属のWeb Consoleで見返したり、[AIから調べたり](/ai/)できます。共用のサービスはなく、自分のPCやサーバーで動かします。
 
-- ログカレンダーから記録を探す
-- 複数の項目をグラフで比べ、最小・最大・平均を見る
-- 走行の軌跡を地図で見て、速度グラフと照らし合わせる
-- 期間と項目を選んでCSVに出力する
-- 車両と端末を登録する
+![Web Consoleのダッシュボード。最近の記録、最終受信、車両と端末の状態が並ぶ](../../assets/screenshots/server/ja/dashboard.webp)
 
-利用にはログインが必要です。
+画面の車両、数値、軌跡は架空のものです。
 
-## 必要なもの
+## 記録を探す
 
-- Docker Composeが動くサーバー
-- 端末やブラウザから接続するHTTPSの入口
-- AIとつなぐ場合は、Microsoft Entra IDのテナント
+ログカレンダーで、記録のある日と欠測の有無が分かります。日付を選ぶと、その日の記録が並び、解析、走行履歴、CSV出力へ進めます。
+
+![ログカレンダー。記録のある日に印が付き、右側に選んだ日の記録が並ぶ](../../assets/screenshots/server/ja/calendar.webp)
+
+## グラフで解析する
+
+最大8項目を、重ねるか縦に並べて表示します。「エンジン」「ノック／燃調」「走行」などの組み合わせは、ボタンで選べます。長い記録はグラフの点を間引いて表示しますが、統計は元の値から計算します。
+
+![時系列の解析画面。回転数、吸気管圧力、スロットル、水温、吸気温のグラフと統計](../../assets/screenshots/server/ja/analysis.webp)
+
+### 記録どうしを比べる
+
+最大4件の記録や日を並べ、中央値、平均、標準偏差などを比べます。同じ道を別の日に走ったときや、整備の前後を比べるときに使えます。単位の違う値は混ぜず、行を分けて示します。
+
+![比較画面。2日分の回転数や吸気管圧力の統計が並ぶ](../../assets/screenshots/server/ja/compare.webp)
+
+### 項目の関係を見る
+
+ヒストグラムで値の分布を、散布図で2項目の関係を見られます。次の例は、回転数とスロットル開度です。
+
+![回転数のヒストグラムと、回転数とスロットル開度の散布図](../../assets/screenshots/server/ja/distribution.webp)
+
+### データの品質を確かめる
+
+計測の周期、途切れ、受信の遅れ、欠測をまとめて確認できます。グラフの形を読む前に、取りこぼしがないかを見るための画面です。
+
+![データ品質の画面。計測間隔、途切れ、受信の遅れの表](../../assets/screenshots/server/ja/quality.webp)
+
+## 走行を振り返る
+
+GPSの軌跡と速度を並べて表示します。速度グラフにカーソルを合わせると、その時刻の位置が地図に出ます。背景地図は初期設定でオフです。オンにすると、表示する範囲が地図の提供元に伝わるためです。
+
+![走行履歴。軌跡、速度グラフ、推定距離や最高速度が表示されている](../../assets/screenshots/server/ja/trips.webp)
+
+Web Consoleは日本語と英語、ライトとダークに対応し、スマートフォンのブラウザでも使えます。
+
+<Image src={mobile} alt="スマートフォンで開いた走行履歴の画面" width={320} />
+
+## CSVで取り出す
+
+すべての記録をZIPで、または記録や期間を選んでCSVで保存できます。ECUの記録は、RomRaider Logger互換の形式でも出力できます。緯度と経度は、選んだときだけ含めます。
+
+![エクスポート画面。対象、形式、含める項目を選ぶ](../../assets/screenshots/server/ja/export.webp)
+
+## 車両と端末を管理する
+
+車両ごとに、ペアリングコードの発行、Logger定義XMLの登録、端末の無効化ができます。登録した定義XMLは、Android版が自動で取り込みます。計測項目の遠隔変更も、端末ごとに許可します。
+
+![車両の詳細画面。ペアリングコード、ロガー定義XML、端末の一覧がある](../../assets/screenshots/server/ja/vehicle.webp)
+
+## 動かし方
+
+DockerとCompose v2が必要です。配布済みのイメージはなく、ソースからビルドします。
+
+<Steps>
+
+1. ソースを取得して起動します。設定ファイルは不要で、パスワードと鍵は初回に自動で作られます。
+
+   ```bash
+   git clone https://github.com/zawa356/RomRaiderServer.git
+   cd RomRaiderServer
+   docker compose up -d --build
+   docker compose logs web
+   ```
+
+2. `http://localhost:8080`を開き、ログに表示された確認コードで最初の利用者を作ります。
+
+3. 「車両・端末」で車両を登録します。
+
+4. スマートフォンやAIからつなぐ場合は、CaddyやCloudflare TunnelなどでHTTPSの入口を用意し、「サーバー設定」に公開URLを保存します。使うポートとドメインは1つずつです。
+
+</Steps>
+
+<Image src={setup} alt="初期設定の画面。確認コード、ユーザー名、パスワードを入力する" width={420} />
+
+<Aside>
+この1台構成は、起動から模擬AIの接続までを自動試験で確認しています。実際のスマートフォン、HTTPSの入口、SSOとの組み合わせは未確認です。
+</Aside>
 
 ## 資料
 
-- [構築と運用の手順](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/production_readiness.md)
-- [Web Consoleの説明](https://github.com/zawa356/RomRaiderServer/blob/main/webconsole/README.md)
+- [1台で動かす手順、更新、バックアップ](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/standalone.md)
 - [ソースコード](https://github.com/zawa356/RomRaiderServer)（MITライセンス）
 - [不具合の報告](https://github.com/zawa356/RomRaiderServer/issues)

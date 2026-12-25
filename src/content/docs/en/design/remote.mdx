@@ -1,0 +1,67 @@
+---
+title: Remote changes and access
+description: The checks before a request from an AI or the console reaches the device, and what happens if it fails.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+You can change the measured items from an AI or the Web Console. Only what is read can change. There is no way to send commands to the ECU.
+
+## From request to confirmation
+
+<Steps>
+
+1. **Request**
+
+   An AI or the Web Console tells the server which items to measure.
+
+2. **Checks on the server**
+
+   The server checks the user's permission, the device's permission, whether the items are available, and the limits on their number and rate.
+
+3. **The device fetches it**
+
+   The device asks the server for requests. It does not use a request that has expired.
+
+4. **The device decides**
+
+   It applies or rejects the request based on its own settings and state, and reports the result.
+
+5. **Confirm the measurement**
+
+   Only when values for the new items reach the server does it show that the plan is being measured.
+
+</Steps>
+
+If "changed" meant only that a request was accepted, you would not notice when nothing had changed. Acceptance, delivery, application and confirmation are therefore separate states.
+
+![Plan details with five steps: plan, acceptance, delivery, applied by the device and measurement confirmed](../../../../assets/screenshots/server/ja/plan-detail.webp)
+
+This screen uses a simulated device and shows the Japanese interface.
+
+## The car has the last word
+
+The AI asks, the server checks and the device decides. The permission on the device is off by default, and neither the AI nor the server can turn it on.
+
+RomLogger does not ask for approval for every request, because it is meant to be used by voice, without touching a screen while driving. Instead, you decide in advance what to allow for the server, each user and each device. Voice use has not been tested from end to end yet.
+
+## If something goes wrong
+
+- **Android**: if values cannot be read after a change, or reading becomes clearly slower, the app returns to the previous items once if conditions allow. If that fails, it stops reading the ECU.
+- **Windows**: if no values arrive after a change, or the rate falls below two readings per second, the app returns to the previous items. If you change the items yourself in the meantime, your choice wins.
+
+## Three kinds of authentication
+
+| Who | How | What it allows |
+| --- | --- | --- |
+| Device | Registers with a one-time pairing code and gets its own key | Sending recordings for its vehicle and receiving requests |
+| Browser | Username and password, or single sign-on | Browsing. Owners can also administer |
+| AI | OAuth login plus a permission for each user | Viewing allowed vehicles, and requesting changes if allowed |
+
+The three are separate. A device key does not open AI features or administration. If permissions or settings cannot be checked, the server returns no data.
+
+## The AI gets tools, not SQL
+
+An AI cannot query the database freely. It gets tools with defined purposes, which limits the vehicles it can see, the amount of data and the processing time while leaving room for all kinds of questions.
+
+The tools list recordings, get the latest values, statistics and time series, request changes to the measured items and display, request the start of a recording, and check the results.

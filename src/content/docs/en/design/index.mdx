@@ -1,0 +1,60 @@
+---
+title: Overview
+description: What each part of RomLogger does, and why it is split that way.
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+RomLogger consists of apps that measure in the car and a server that collects the recordings. Measuring in the car does not depend on the connection or on the server.
+
+![Diagram: the Android or Windows app in the car reads the ECU and sends data to your own server, which serves browsers and AI apps](../../../../assets/architecture-en.png)
+
+The dashed blue line shows the Android app as an example. The Windows app can also receive changes to the measured items that the server has accepted.
+
+## Goals
+
+- Record the values you need without operating a PC or screen while driving
+- Review a recording at home and decide what to measure next
+- Keep the recordings in your own hands, and choose whether to use an AI
+
+## Who does what
+
+| Part | Role | Main technologies |
+| --- | --- | --- |
+| Android app | Measures the ECU, GPS and acceleration, displays the values and stores them on the device | Kotlin, Jetpack Compose, SQLite |
+| Windows app | Records RomRaider Logger measurements and sends them | Java, SQLite |
+| Ingestion API | Authenticates devices, checks the data and stores it | Python, FastAPI |
+| MCP | Provides the features an AI can use | Python, FastMCP |
+| Web Console | Browsing, analysis and administration | FastAPI, Vue 3, Vuetify, ECharts, Leaflet |
+| Storage | Holds all recordings and settings | PostgreSQL 16 |
+
+## Why it is built this way
+
+### The device always starts the connection
+
+There is no path from the server into the car. The device also fetches requests, such as a change to the measured items, from the server. The in-car device needs no open port, and mobile data or tethering works as it is.
+
+### RomRaider is not modified
+
+The Windows app loads a small recorder into RomRaider when it starts. RomRaider's own files stay the same, so it works as before when you start it from its usual shortcut.
+
+The recorder and the RomLogger app are separate processes. If sending stops, measuring goes on.
+
+### Permissions are split inside the server
+
+Receiving, AI access, the console and administration are separate programs, each with limited database permissions. The Web Console connects read-only. Only an administration API, which is not exposed to the outside, changes settings.
+
+### No AI on the server
+
+The server contains no AI. You connect from the ChatGPT or Claude account you already use. If you change your plan or AI service, recording and browsing keep working.
+
+### One port
+
+There is a single entry point, so the server is easy to run on a personal PC or server. Traffic from phones, browsers and AI apps is routed by URL path. You also change settings in the browser.
+
+## Read more
+
+<CardGrid>
+  <LinkCard title="Recording and sending" href="/en/design/data/" description="Lost connections, repeated sending and missing values." />
+  <LinkCard title="Remote changes and access" href="/en/design/remote/" description="The checks before a request reaches the device, and how it is undone." />
+</CardGrid>
