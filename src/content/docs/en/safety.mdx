@@ -3,21 +3,36 @@ title: Safety and privacy
 description: What RomLogger does to the car, and how it handles location.
 ---
 
-## Effects on the car
+## What it does to the car
 
-RomLogger only reads measurements. It does not include functions to:
+RomLogger only reads measurements. It has no feature to:
 
 - write to the ECU
 - read or write the ROM
 - reset the ECU
 - clear diagnostic codes
 
-Change settings while parked, and do not operate the app while driving.
+On a K-Line connection, the Android app rejects any command other than ECU identification and reading values before it is sent. A request from an AI can only change the items to read and the display, or start a recording.
 
-## Where records go
+Limits on the gauges and answers from an AI are not fault diagnoses, and they do not protect the car.
 
-Records are sent to the server you register. If you do not register one, the Android app keeps its records on the device.
+Set up the apps while parked, and do not operate them while driving.
+
+## Where recordings go
+
+Recordings are sent over HTTPS to your own server, once you register it. If you do not register one, the Android app's recordings never leave the device.
+
+Some of your data reaches other services in these cases:
+
+- **When you ask an AI**: the recordings used for the answer are sent to that AI service.
+- **When you turn on the background map**: the map provider can tell which area you are viewing. The map is off by default.
 
 ## Location
 
-Sending location is off by default in the Android app. Positions recorded while it is off are not sent later, even if you turn it on. CSV exports from the Web Console include latitude and longitude only when you choose them.
+Sending location from the Android app is off by default. Positions recorded while it is off are not sent later, even if you turn it on.
+
+An AI can read positions that were sent to the server if you allow it to use that vehicle. CSV files from the Web Console contain latitude and longitude only if you select them.
+
+## Credentials
+
+The device's credentials are encrypted with a key in Android Keystore on Android, and with the Windows data protection feature (DPAPI) on Windows. If you lose a device, you can disable just that device in the Web Console.

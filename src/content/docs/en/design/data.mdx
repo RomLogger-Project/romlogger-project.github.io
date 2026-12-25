@@ -1,0 +1,72 @@
+---
+title: Recording and sending
+description: How values are saved in the car and sent to the server while avoiding gaps and duplicates.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+In a car, tunnels and areas without a signal are normal. Measuring, saving and sending are separate, so a failed connection does not affect the recording.
+
+## From the measurement to the server
+
+<Steps>
+
+1. **Measure**
+
+   The app reads the ECU, GPS and acceleration, each at its own rate.
+
+2. **Save on the device**
+
+   It settles the order, capture time, unit and any missing values, gives each record a fixed ID and saves it on the device.
+
+3. **Send in batches**
+
+   Unsent records go out over HTTPS, up to 128 at a time. They are compressed if the server supports it.
+
+4. **Check and store on the server**
+
+   The server checks the device, vehicle, items, units and value ranges. It stores the whole batch or rejects the whole batch.
+
+5. **Confirm receipt**
+
+   The server replies that it received the data only after the database has stored it. The device marks records as sent only if the reply matches.
+
+</Steps>
+
+## When the connection drops
+
+If no reply arrives, the device sends the same records again. The server uses the record IDs to remove duplicates. Even if the data was stored and only the reply was lost, nothing is recorded twice.
+
+The time between attempts grows, up to 5 minutes on Android and 2 minutes on Windows. The Android app resumes without waiting once it knows the server is reachable again.
+
+If the server rejects records, the Windows app sets aside only the ones with a problem and keeps sending the rest. The rejected records stay on the PC.
+
+The Android app deletes sent records after 7 days by default, and never deletes unsent records automatically. The Windows app does not delete its original recordings automatically.
+
+None of this protects data from a power loss before it is saved, a broken device or uninstalling the app.
+
+## Missing values stay missing
+
+Values that could not be read are not replaced with zero or the previous value. The line in a chart breaks, and an AI is told that the value is missing. A plausible filler would be impossible to tell apart from what really happened.
+
+The Windows app leaves out corrupted responses and readings it could not keep up with, and records how many there were.
+
+## A new segment when items change
+
+When the measured items change, a new segment starts within the same recording. You can tell later which settings produced a value, and values from the middle of the change are not mixed in.
+
+The Logger definition XML is not replaced during a recording either, so conversion formulas do not change halfway through.
+
+## Times and units are kept as they are
+
+The ECU, GPS and acceleration have different rates, so their times are not aligned to look simultaneous. Both the capture time and the time the server received the data are kept.
+
+Statistics never mix values with different units. Charts may be thinned out, but statistics use the original values.
+
+## Real and test data are kept apart
+
+Test data is marked as synthetic from storage to display. The Web Console and the AI leave it out of normal recordings.
+
+## Reading speed
+
+K-Line runs at only 4,800 bps, so a round of reading takes longer as items are added. The Android app does not promise a fixed rate and reads as fast as it can. The Windows app goes back to the previous items if a remote change brings the rate below two readings per second.

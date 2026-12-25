@@ -3,23 +3,74 @@ title: Using AI
 description: Search RomLogger records and request measurements from ChatGPT or Claude.
 ---
 
-Connect ChatGPT or Claude to the server's authenticated MCP endpoint as a connector.
+import { Aside, Steps } from '@astrojs/starlight/components';
 
-## What you can ask
+The [server](/en/server/) has an entry point (MCP) that lets AI apps read your recordings. Add it as a connector in ChatGPT or Claude, and you can ask about a recording in your own words without opening a chart. No AI runs on the server, so recording and browsing work without one.
+
+## Explore recordings
+
+| Example | What the AI gets |
+| --- | --- |
+| "List my recent drives." | A list of recordings |
+| "How hot did the coolant get on my last drive?" | The minimum, maximum and mean for a recording or period |
+| "What are the coolant temperature and boost now?" | The latest values and how old they are |
+| "Show me the detailed values for this time." | The original values, not thinned out |
+
+Values come with units and capture times. Missing values are reported as missing and never filled in. Test data is left out unless you ask for it.
+
+## Request measurements
 
 | Example | What happens |
 | --- | --- |
-| "How hot did the coolant get on my last drive?" | Searches records and calculates statistics |
-| "Measure knock correction and boost." | Changes the measured items |
-| "Switch the gauge display." | Changes what the in-car device shows |
-| "Start recording." | Starts recording (not supported by the published Android rc.1) |
+| "Measure boost and ignition timing." | Changes the measured items |
+| "Just draft a measurement plan." | Saves a draft without sending it to the device |
+| "Switch the gauges to the Monitor view." | Changes what the in-car device shows |
+| "Start recording." | Starts recording |
 
-Values come with units and capture times. Missing values are reported as missing and never filled in.
+The idea is that you ask "Was there any knock correction when boost was high?" and, if an item is missing, change the measurement for the next drive.
 
-## Permission on the device
+An accepted request does not count as a change. The server tracks acceptance, delivery to the device, application on the device and confirmation of the measurement separately, and the AI answers from that result. The next screen shows a change made with a simulated AI app and a simulated device. It is in Japanese, but the Web Console also has an English interface.
 
-Requests to change measurements, change the display or start recording reach the device only while its settings allow them. This is off by default. Even when allowed, nothing can write to the ECU.
+![Plan details with all five steps complete: plan, acceptance, delivery, applied by the device and measurement confirmed](../../../assets/screenshots/server/ja/plan-detail.webp)
+
+You can make the same change in the Web Console without an AI.
+
+<Aside>
+Requests to change the measurement or display, or to start recording, need an app version that supports them. The published Android version (rc.1) cannot start recording on request. Starting a recording this way has been tested with made-up data only, not on a car.
+</Aside>
+
+## Permissions
+
+A request reaches the device only if all of these are allowed. None of them is allowed at first.
+
+1. **AI connections**: turn on AI access on the server.
+2. **User and vehicle**: for each user, allow viewing or viewing and changes, and choose the vehicles.
+3. **Device**: allow remote changes both in the server's device list and in the settings of the device itself.
+
+Logging in is not enough to see any recordings. A vehicle you have not allowed does not exist as far as the AI can tell. Neither the AI nor the server can turn on the permission on the device.
+
+![AI access settings with the connector URL, the apps that may connect and the permission for each user](../../../assets/screenshots/server/en/ai-settings.webp)
 
 ## Connecting
 
-See the [setup guide for Entra ID, ChatGPT and Claude (Japanese)](https://github.com/zawa356/RomRaiderServer/blob/main/docs/ops/product_mcp_entra_chatgpt_setup.md).
+<Steps>
+
+1. Set up an [HTTPS entry point and public URL](/en/server/#run-it) for the server.
+
+2. Turn on AI access in the Web Console, and choose the permission and vehicles for each user.
+
+3. Add the URL shown (your public URL followed by `/mcp`) as a connector in ChatGPT or Claude.
+
+4. Log in with your Web Console username.
+
+</Steps>
+
+With an earlier setup, both ChatGPT and Claude were able to read test data. The single-machine setup above has been checked with a simulated AI app only. Which plans support connectors depends on each AI service.
+
+## What it cannot do
+
+- Write to the ECU, read or write the ROM, reset the ECU or clear diagnostic codes
+- Stop a recording from an AI
+- Diagnose faults or detect problems automatically
+
+Recordings used to answer a question are sent to that AI service. If you allow a vehicle whose recordings include location, the AI can read the location too. See [Safety and privacy](/en/safety/).

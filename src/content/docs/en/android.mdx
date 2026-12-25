@@ -1,36 +1,96 @@
 ---
 title: Android
-description: The RomLogger Android app, which measures using only an in-car device.
+description: The RomLogger Android app measures with only an in-car Android device.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 
-Connect an OpenPort 2.0 to an in-car Android device, and the app measures and records without a PC.
+Connect an OpenPort 2.0 to an Android device in the car over USB, and the app shows the state of the engine while recording it. No PC is needed. Recordings are saved on the device and sent automatically if you run your own server. Without a server, the app still records on the device.
 
 <Aside type="caution">
-The published test version (v0.1.0-rc.1) has a bug that stops it reading ECU values on a real car. The fixed version is not published yet.
+The screens and features on this page belong to a development version that is not published yet. The published test version (v0.1.0-rc.1) looks and works differently, and has a bug that prevents it from reading ECU values on a real car.
 </Aside>
 
-## Main features
+![Gauge screen with round gauges for boost and air/fuel ratio and numbers for knock correction, IAM, ignition timing and intake air temperature](../../../assets/screenshots/android/meter.webp)
 
-- Gauges and switchable measurement presets
-- Recording of the device's GNSS and IMU (sending location is off by default)
-- Recording on the device, with automatic sending when a connection is available
-- Automatic start when USB is connected (off by default)
-- Connection diagnostics and a summary of the latest recording
+All values shown are made-up test data. The development version is in Japanese only.
 
-## Requirements
+## Measuring and display
 
-- A device with Android 8.0 or later
-- An OpenPort 2.0
-- A RomRaider logger definition XML that matches your car (not included in the app)
-- To send data to a server: the server URL and an 8-digit pairing code
+### Gauges
+
+Boost, air/fuel ratio, ignition timing, knock correction, intake air temperature and other values appear as round gauges, numbers or bars. There are five display presets, and you can also choose the items, their order and their form. The app picks the layout with the largest text for the number of items and the size of the screen.
+
+Each gauge also shows the minimum and maximum since recording began, so you can check how high a value went after you finish accelerating.
+
+![Engine preset with ten values shown as round gauges, numbers and bars](../../../assets/screenshots/android/meter-engine.webp)
+
+### State of a value
+
+The app uses text as well as colour to show that a value passed a limit, stopped updating or could not be read. It never fills a missing value with zero or the previous value.
+
+![Screen with engine speed over its limit, an old coolant temperature and a missing vehicle speed](../../../assets/screenshots/android/meter-alert.webp)
+
+The limits are display guides, not a fault diagnosis.
+
+### Recorded items and displayed items
+
+You choose the items to record and the items to show separately. Switching the display during a drive does not change what is recorded.
+
+![Settings page for choosing the display preset and the items to record](../../../assets/screenshots/android/settings-items.webp)
+
+K-Line is slow, so each round of reading takes longer as you record more items. To see fast changes, record fewer items.
+
+### Position and motion
+
+The app can record the device's GPS, accelerometer and gyroscope along with the ECU. Acceleration is relative to the device. It is not converted into the car's longitudinal or lateral G.
+
+## Automation
+
+- **Automatic start**: recording begins when the adapter is connected.
+- **Automatic sending**: recordings stay on the device without a signal and are sent when the connection returns.
+- **AI requests**: if you allow it, you can ask an AI to change the measured items or the display, or to start recording. It cannot write to the ECU.
+
+Automatic start, AI requests and sending your location are all off by default. The next screen shows automatic start turned on.
+
+![Settings page for automatic start on USB connection and for allowing AI requests](../../../assets/screenshots/android/settings-automation.webp)
+
+## Getting started
+
+<Steps>
+
+1. Install the APK on a device with Android 8.0 or later.
+
+2. To use a server, enter its URL and an 8-digit pairing code in the settings. You create the code in the [Web Console](/en/server/), and it works once.
+
+3. Get a RomRaider Logger definition XML that fits your car. If you register it on the server, the device fetches it automatically. You can also choose a file on the device. The app does not include definition files.
+
+4. While parked, connect the OpenPort 2.0 and accept the safety check, which appears the first time.
+
+5. Choose the items to record and to show, then start recording.
+
+</Steps>
+
+![Settings page with fields for the server URL and pairing code](../../../assets/screenshots/android/settings-server.webp)
+
+This screen shows sending of location turned on. Set up the app while parked, and do not operate it while driving.
+
+If something does not work, tap the status text at the top to open the connection check. It shows whether the problem is at the USB adapter, the ECU or sending.
+
+## What has been checked
+
+| Item | Status |
+| --- | --- |
+| Reading through OpenPort 2.0 (K-Line) | Checked on the developer's one car and one model of in-car device. There is no list of supported cars yet |
+| New gauges and settings | Automated tests with made-up data only |
+| Starting a recording from an AI | Tests with made-up data only |
+| Bluetooth (ELM327) and OpenPort (CAN) | In development, not tried on a car |
 
 ## Get it
 
 - [GitHub Releases](https://github.com/zawa356/RomLogger_AndroidApp/releases)
-- [Install and update guide (Japanese)](https://github.com/zawa356/RomLogger_AndroidApp/blob/main/docs/release/README.md)
-- [Source code](https://github.com/zawa356/RomLogger_AndroidApp) (MIT license)
+- [Installing and updating (Japanese)](https://github.com/zawa356/RomLogger_AndroidApp/blob/main/docs/release/README.md)
+- [Source code](https://github.com/zawa356/RomLogger_AndroidApp) (MIT License)
 - [Report a problem](https://github.com/zawa356/RomLogger_AndroidApp/issues)
 
-Always update by installing over the existing app. Uninstalling deletes records that have not been sent.
+Always update by installing over the existing app. Uninstalling it deletes recordings that have not been sent.
